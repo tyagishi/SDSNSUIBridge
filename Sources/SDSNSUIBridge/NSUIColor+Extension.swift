@@ -14,6 +14,16 @@ import UIKit
 #endif
 
 extension NSUIColor {
+#if os(macOS)
+    public convenience init(_ red: Double,_ green: Double,_ blue: Double,_ alpha: Double = 1.0) {
+        self.init(srgbRed: red, green: green, blue: blue, alpha: alpha)
+    }
+#elseif os(iOS)
+    public convenience init(_ red: Double,_ green: Double,_ blue: Double,_ alpha: Double = 1.0) {
+        self.init(cgColor: CGColor(red: red, green: green, blue: blue, alpha: alpha))
+    }
+#endif
+
     public static var labelElementColor: NSUIColor {
 #if os(macOS)
         return NSColor.labelColor
